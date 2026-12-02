@@ -4,7 +4,6 @@
 
 一个用 Python 标准库 Tkinter 写的桌面小工具，把二进制、八进制、十进制、十六进制之间的换算**一步一步摊开演给你看**：源数怎么按位权展开、十进制整数怎么除基取余、十进制小数怎么乘基取整，每一步的商、余数和取到的数位都写在演算日志里，配合逐行动画和结果横幅，比背公式直观得多。
 
-界面沿用了 `design/prototype/进制演示.html` 的布局与配色，右侧状态插画同样存放在 `design/prototype/`。
 
 ---
 
@@ -111,15 +110,6 @@ python main_optimized.py
 └──design/prototype/      # UI 原型：进制演示.html、布局截图、三态状态插画
 ```
 
-`main_optimized.py` 内部大致分为四块：
-
-| 区块 | 内容 |
-|---|---|
-| 缓动与插值 | `lerp`、各类 `ease_*`、`lerp_color`，模拟 CSS 过渡 |
-| `Ticker` | 单定时器补间引擎，所有动画共用一个 `after` 循环 |
-| 转换算法 | `parse_number`、`convert_with_steps`、`format_base_integer` 等纯函数，可单独测试 |
-| 界面 | `RoundedButton`（圆角按钮）与 `BaseConverterApp`（布局、状态切换、日志揭示） |
-
 ## 与需求设计文档的对应情况
 
 | 设计文档中的需求 | 当前状态 |
@@ -127,9 +117,6 @@ python main_optimized.py
 | 进制转换计算器：2/8/10/16 任意互转 | 已实现 |
 | 分步算法可视化：除基取余 / 按权展开 / 非十进制互转两段演示 | 已实现，以四段式演算日志 + 逐行揭示动画呈现；未做图形化竖式排版 |
 | 执行控制台：输入数值、选择源/目标进制、输入校验 | 已实现 |
-| 执行控制台：单步执行与调速自动播放 | 未实现，当前为一次性生成日志后自动逐行揭示 |
-| 运行步骤面板：记录每一步运算，结果醒目标注 | 已实现（`Text` 面板，小节标题高亮，结果进横幅） |
-| 进制规则速查表（十进制 0–15 对照 2/8/16 进制） | 未实现，右侧栏目前放状态插画与提示标签 |
 
 ## 已知限制
 
@@ -139,6 +126,10 @@ python main_optimized.py
 - 目标进制为 10 时仍会演示「除基取余」，日志略显重复，这是为了保证四段结构一致。
 - 界面字体按 Windows 配置（`Microsoft YaHei UI` / `Consolas`），在 macOS/Linux 上会回退为系统默认字体。
 - 状态插画依赖 `design/prototype/nailong_normal_tk.png`、`nailong_laugh_tk.png`、`nailong_ok_tk.png`，删掉后界面功能正常但右侧留白。
+
+ ## 仓库路径
+https://gitee.com/IRISBAI/
+Computer-seminar-assignment
 
 ## 团队分工
 
