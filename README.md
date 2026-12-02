@@ -127,9 +127,9 @@ python main_optimized.py
 - 界面字体按 Windows 配置（`Microsoft YaHei UI` / `Consolas`），在 macOS/Linux 上会回退为系统默认字体。
 - 状态插画依赖 `design/prototype/nailong_normal_tk.png`、`nailong_laugh_tk.png`、`nailong_ok_tk.png`，删掉后界面功能正常但右侧留白。
 
- ## 仓库路径
-https://gitee.com/IRISBAI/
-Computer-seminar-assignment
+## 仓库路径
+
+<https://gitee.com/IRISBAI/Computer-seminar-assignment>
 
 ## 团队分工
 
@@ -141,3 +141,98 @@ Computer-seminar-assignment
 | 吕奥祺 | 2610251251 | 算法工程师 | 写核心算法：除基取余、按权展开的代码和规则推导 |
 | 郭强 | 2610251343 | 技术文档工程师 | 写文档：需求设计文档、测试用例 |
 | 杨彤萱 | 2610250803 | QA 测试与媒体制作 | 测试和做视频：功能测试、Bug 追踪、录课堂演示视频 |
+
+## Git 协作记录
+
+代码仓库：<https://gitee.com/IRISBAI/Computer-seminar-assignment>（Gitee，默认分支 `main`）。从 2026-10-03 首次提交到 2026-12-02 收尾，累计 **39 次提交、3 个分支、2 次 Pull Request**，由 3 位成员在各自分支上开发、经 PR 合入主线。
+
+### 分支与协作约定
+
+- `main` 只放能直接运行的版本；个人开发各开分支：`feature/UIUX`（界面与原型）、`feature/lv_study`（算法脚本）。
+- 合入主线走 Pull Request，由项目经理审阅后合并；推送前先拉取 `main`，冲突在本地解决完再推。
+- 提交信息写明「谁 + 做了什么」，如 `[张紫琳] design: 提交 Tkinter 界面高保真 UI 原型图与布局方案`；功能迭代按「优化版 1 → 4」递进命名，方便回溯每一版改了什么。
+- README 由项目经理维护，功能或结构变化后同步更新。
+- 另外配置了 `.github/workflows/gitee-mirror.yml`，定时把 Gitee 仓库镜像到 GitHub，避免单一平台故障导致代码丢失。
+
+### 成员提交统计
+
+| 成员 | Gitee 账号 | 提交数 | 开发分支 | 主要改动文件 |
+|---|---|---|---|---|
+| 白一诺（项目经理） | `IRISBAI-1` | 26 | `main`、`feature/UIUX` | `README.md`、`main.py`、`main_optimized.py`、`text.py`、`text1.py`、镜像工作流 |
+| 张紫琳（UI/UX） | `Whisper` | 10 | `feature/UIUX` | `design/prototype/进制演示.html`、布局截图、三态插画、原型说明 |
+| 吕奥祺（算法） | `lv_study` | 3 | `feature/lv_study` | `text.py`、`text1.py`（命令行算法演示） |
+
+> 胡一茗的 PPT 与答辩材料、郭强的需求设计文档与测试用例、杨彤萱的测试记录与演示视频，均以文档、演示材料形式提交，不进入代码仓库，因此不计入上表。
+
+### 协作时间线
+
+| 时间 | 提交 | 成员 | 内容 |
+|---|---|---|---|
+| 10-03 | `d14e998d` | 白一诺 | 建立仓库与 README 骨架 |
+| 10-23 | `202080ec` | 吕奥祺 | 在 `feature/lv_study` 提交第一版命令行算法 `text.py` |
+| 10-27 | `b6d3afab`、`c78e8f24` | 张紫琳 | Tkinter 界面高保真原型图与布局方案 |
+| 10-31 | `4ff108ec` | 白一诺 | PR 合并 `feature/UIUX`，原型进入主线 |
+| 11-01 | `1796d3f2` | 吕奥祺 | 补全空文件，提交真实算法代码 |
+| 11-04 | `dbfa4244` | 白一诺 | 复核并合入 PR #1，算法脚本进入主线 |
+| 11-04 | `606a247b` | 白一诺 | 演示器初版 `main.py` |
+| 11-05～11-06 | `74014efd`、`cd44ca4a` | 张紫琳 | `进制演示.html` 交互原型与三态插画定稿 |
+| 11-07 | `071b334a` → `c51d47bb` | 白一诺 | 连推三版界面，动画与逐行揭示成形 |
+| 11-11 | `2403cacd` | 白一诺 | 优化版 4，`main_optimized.py` 定为推荐入口 |
+| 11-12～11-18 | `e167eece` 等 4 次 | 白一诺 | README 补齐功能、原理、限制与分工 |
+| 12-02 | `1bdc78df`、`d0aafca3` | 白一诺 | 收尾更新 README 与主程序 |
+
+### 协作中发现并处理的问题
+
+- **空文件返工**：`text.py`、`text1.py` 最初只提交了空文件，吕奥祺在分支上补全内容（`修复空文件，提交真实的代码内容`），再由主线复核合入，避免「有文件名没有代码」的假提交。
+- **分支分叉**：10-31 与 12-02 各有一次 `Merge ... origin/main`，都是主线被更新后先在本地合并、再推送，保证提交历史不断链。
+- **镜像策略调整**：镜像工作流从每小时一次改为每 12 小时一次，并跳过非快进分支，减少对主线的误覆盖。
+- **遗留项**：`__pycache__/main_optimized.cpython-315.pyc` 被误提交进仓库，后续应加 `.gitignore` 排除；`feature/UIUX` 上还有一条删除冗余 `design/prototype/README.md` 的 PR（#2）尚未合并。
+
+### 完整提交记录
+
+<details>
+<summary>39 次提交明细（按时间先后，点击展开）</summary>
+
+| # | 时间 | 成员 | 提交 | 说明 |
+|---|---|---|---|---|
+| 1 | 2026-10-03 18:33 | 白一诺 | `d14e998d` | Initial commit |
+| 2 | 2026-10-06 20:36 | 白一诺 | `6c22575a` | 初始化仓库 |
+| 3 | 2026-10-06 21:09 | 白一诺 | `2125bdaa` | 第一次提交 |
+| 4 | 2026-10-06 21:29 | 白一诺 | `679dccf0` | 第二次更改 |
+| 5 | 2026-10-10 13:34 | 白一诺 | `f5f8442a` | 第三次提交 |
+| 6 | 2026-10-15 20:23 | 白一诺 | `01b5aaa2` | 新生成 |
+| 7 | 2026-10-23 10:54 | 吕奥祺 | `202080ec` | 完成了我的第一部分代码 |
+| 8 | 2026-10-27 10:40 | 张紫琳 | `b6d3afab` | [张紫琳] design: 提交 Tkinter 界面高保真 UI 原型图与布局方案 |
+| 9 | 2026-10-27 11:52 | 张紫琳 | `c78e8f24` | [张紫琳] design: 提交 Tkinter 界面高保真 UI 原型图与布局方案 |
+| 10 | 2026-10-31 14:27 | 白一诺 | `192602ae` | ci: add Gitee to GitHub mirror workflow |
+| 11 | 2026-10-31 14:33 | 白一诺 | `532ca95b` | ci: fix gitee mirror script |
+| 12 | 2026-10-31 14:34 | 白一诺 | `d9805200` | ci: skip non-fast-forward branches to avoid overwriting |
+| 13 | 2026-10-31 15:24 | 白一诺 | `4ff108ec` | Merge pull request #1 from IRISBAI-1/feature/UIUX |
+| 14 | 2026-10-31 15:40 | 白一诺 | `c0626ea0` | readme |
+| 15 | 2026-10-31 16:08 | 白一诺 | `620127a9` | Merge remote-tracking branch 'origin/main' |
+| 16 | 2026-11-01 17:17 | 吕奥祺 | `2c697674` | 更新了我的代码 |
+| 17 | 2026-11-01 18:16 | 吕奥祺 | `1796d3f2` | 修复空文件，提交真实的代码内容 |
+| 18 | 2026-11-02 18:06 | 白一诺 | `2d3d9dc9` | ci: change mirror schedule from hourly to every 12 hours |
+| 19 | 2026-11-04 12:52 | 白一诺 | `dbfa4244` | !1 修复空文件，提交真实的代码内容 |
+| 20 | 2026-11-04 13:00 | 白一诺 | `606a247b` | 进位制转换演示器初版 |
+| 21 | 2026-11-05 17:10 | 张紫琳 | `964e6232` | update design/prototype/README.md. |
+| 22 | 2026-11-05 17:28 | 张紫琳 | `74014efd` | index.html |
+| 23 | 2026-11-05 18:34 | 张紫琳 | `7edd5503` | update design/prototype/README.md. |
+| 24 | 2026-11-05 18:39 | 张紫琳 | `8089c7fe` | update design/prototype/README.md. |
+| 25 | 2026-11-06 23:04 | 张紫琳 | `ecd91486` | update design/prototype/README.md. |
+| 26 | 2026-11-06 23:13 | 张紫琳 | `cd44ca4a` | add nailong image |
+| 27 | 2026-11-06 23:16 | 张紫琳 | `da94ea30` | update design/prototype/进制演示.html. |
+| 28 | 2026-11-06 23:21 | 张紫琳 | `89b25a69` | update design/prototype/进制演示.html. |
+| 29 | 2026-11-07 00:14 | 白一诺 | `071b334a` | 进位制转换演示器优化版 |
+| 30 | 2026-11-07 00:33 | 白一诺 | `d11b2b75` | 优化版2 |
+| 31 | 2026-11-07 00:38 | 白一诺 | `c51d47bb` | 进位制转换演示器优化版3 |
+| 32 | 2026-11-11 22:14 | 白一诺 | `2403cacd` | 进位制转换演示器优化版4 |
+| 33 | 2026-11-12 20:31 | 白一诺 | `e167eece` | README |
+| 34 | 2026-11-18 11:20 | 白一诺 | `486a00a3` | update README.md. |
+| 35 | 2026-11-18 11:22 | 白一诺 | `6d099f1a` | update README.md. |
+| 36 | 2026-11-18 11:28 | 白一诺 | `0caf1c62` | update README.md. |
+| 37 | 2026-12-02 15:54 | 白一诺 | `1bdc78df` | README |
+| 38 | 2026-12-02 19:39 | 白一诺 | `c6ecb6e3` | Merge branch 'main' of https://gitee.com/IRISBAI/Computer-seminar-assignment |
+| 39 | 2026-12-02 20:11 | 白一诺 | `d0aafca3` | 进位制转换演示器 |
+
+</details>
