@@ -788,15 +788,48 @@ class BaseConverterApp:
         )
         side_panel.grid(row=0, column=1, sticky="nsew")
         side_panel.grid_propagate(False)
-        side_panel.grid_rowconfigure(0, weight=1)
+        side_panel.grid_rowconfigure(0, weight=0)
+        side_panel.grid_rowconfigure(1, weight=1)
+        side_panel.grid_rowconfigure(2, weight=0)
+
+        reference = tk.Frame(side_panel, bg="#f8f8fa")
+        reference.grid(row=0, column=0, sticky="new", padx=8, pady=(10, 6))
+        tk.Label(
+            reference, text="进制对照速查表", bg="#f8f8fa", fg="#1c1c1e",
+            font=(UI_FONT, 9, "bold")
+        ).grid(row=0, column=0, columnspan=4, sticky="w", pady=(0, 5))
+
+        headers = ("十进制", "二进制", "八进制", "十六进制")
+        for column, header in enumerate(headers):
+            tk.Label(
+                reference, text=header, bg="#eef1f6", fg="#636366",
+                font=(UI_FONT, 7, "bold"), padx=2, pady=3
+            ).grid(row=1, column=column, sticky="ew")
+
+        for decimal in range(16):
+            row = decimal + 2
+            values = (
+                str(decimal),
+                format(decimal, "04b"),
+                format(decimal, "o"),
+                format(decimal, "X"),
+            )
+            for column, value in enumerate(values):
+                tk.Label(
+                    reference, text=value, bg="#ffffff",
+                    fg="#007aff" if decimal == 0 else "#3a3a3c",
+                    font=(MONO_FONT, 8),
+                    padx=2, pady=1
+                ).grid(row=row, column=column, sticky="ew", padx=(0, 1), pady=0)
+
         self.image_label = tk.Label(side_panel, bg="#f8f8fa")
-        self.image_label.grid(row=0, column=0, sticky="s")
+        self.image_label.grid(row=1, column=0, sticky="s")
         self.tip_label = tk.Label(
             side_panel, text="准备就绪", bg="#eef5ff", fg="#007aff",
             font=(UI_FONT, 10, "bold"), wraplength=160,
             padx=12, pady=10
         )
-        self.tip_label.grid(row=1, column=0, sticky="n", padx=12,
+        self.tip_label.grid(row=2, column=0, sticky="n", padx=12,
                             pady=(12, 18))
 
     def _load_images(self):
