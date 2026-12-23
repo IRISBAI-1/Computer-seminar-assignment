@@ -1,9 +1,7 @@
 name: Mirror Gitee to GitHub
 
-# 每半天跑一次（UTC 0点和12点，即北京时间8点和20点），同时支持手动触发
+# 定时自动同步已关闭；仅保留手动触发（Actions 页面点 Run workflow）
 on:
-  schedule:
-    - cron: '0 */12 * * *'
   workflow_dispatch:
 
 # 让 workflow 有推送权限
